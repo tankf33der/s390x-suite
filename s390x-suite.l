@@ -1,7 +1,8 @@
 #!/usr/bin/env pil
+
 (de protection ()
    (let C 0
-      (in '(pgrep -f start.l)
+      (in '(pgrep -f s390x-suite.l)
          (while (line)
             (inc 'C) ) )
       (when (>= C 2) (bye)) ) )
@@ -9,6 +10,14 @@
    (push '*Res (cons 0 S)) )
 (de fatal (S)
    (nil (push '*Res (cons 1 S))) )
+(de fatal? ()
+   (if (fully '((L) (=0 (car L))) *Res)
+      "-OK"
+      "-FATAL" ) )
+(de found? ()
+   (t
+      (when (and (not *Dbg) (= *Hash (rc *RC 'last)))
+         (throw 'exit) ) ) )
 (de getstate ()
    (if
       (and
@@ -18,7 +27,6 @@
          (== (length *Hash) 40) )
       (ok "get state")
       (fatal "get state") ) )
-
 (de main ()
    (protection)
    (setq *RC "~/.pil/s390x-suite")
@@ -29,7 +37,12 @@
       (catch 'exit
             (and
                (getstate)     # + connection check
+               (println *Res)
             )
+            (when (== "-OK" (fatal?))
+                (rc *RC 'last *Hash) )
       )
-
+      (println 'after)
    )
+   (bye)
+)
