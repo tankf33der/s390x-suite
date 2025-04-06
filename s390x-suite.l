@@ -40,21 +40,23 @@
          (call './v '-version '-v) )
       (ok "recompile")
       (fatal "recompile") ) )
-(de suite ()
-   (let Start "/root/v-testme/vlib/builtin/"
+(de suite (Here)
+   (let Start Here
       (cd Start)
       (let Dir (pwd)
          (recur (Dir)
             (for F (dir Dir)
-               (let (Path (pack Dir "/" F)
-                  C (chop Path) Task (pack (tail (- (length Start)) C)) )
-                     (cond
-                        ((=T (car (info Path)))
-                           (recurse Path) )
-                        ((match '`(chop "@_test.v") (chop F))
-                           (if (call '/root/v-testme/v 'test Path)
-                              (ok Task)
-                              (fatal Task) ) ) ) ) ) ) ) ) )
+               (let
+                  (Path (pack Dir "/" F)
+                     C (chop Path)
+                     Task (pack (tail (- (length Start)) C)) )
+                  (cond
+                     ((=T (car (info Path)))
+                        (recurse Path) )
+                     ((match '`(chop "@_test.v") (chop F))
+                        (if (call '/root/v-testme/v 'test Path)
+                           (ok Task)
+                           (fatal Task) ) ) ) ) ) ) ) ) )
 (de writelog ()
    (let
       (Base (pack "/root/" (last (date (date))))
@@ -78,15 +80,20 @@
                (getstate)        # + connection check
                (found?)          # throw 'exit, total silent stop
                (recompile)
-               (ok "---------")
+               (ok "------------------------------------------------------------")
                # suite never fallthru
                # always finish and collects all tests for report(s)
-               (suite)
+               (suite "/root/v-testme/vlib/builtin/")
             )
       )
       (rc *RC 'last *Hash)
       (writelog)
-      (mail "localhost" 25 "mpech@envs.net" (quote "tankf33der@disroot.org") (pack "pulsar s390x: " (pack (head 7 (chop *Hash))) (fatal?)))
+      (mail
+         "localhost"
+         25
+         "mpech@envs.net"
+         (quote "tankf33der@disroot.org")
+         (pack "pulsar s390x: " (pack (head 7 (chop *Hash))) (fatal?)) )
       (call 'rm '-rf '/home/root/v-testme)
    )
    (bye)
