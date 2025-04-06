@@ -37,27 +37,43 @@
          (call 'git 'clone 'https://github.com/vlang/v 'v-testme)
          (cd "/root/v-testme")
          (call 'make)
-         (call './v '-version '-v)
-      )
+         (call './v '-version '-v) )
       (ok "recompile")
       (fatal "recompile") ) )
+(de suite ()
+   (let Start "/home/mpech/v/vlib/builtin/"
+      (cd Start)
+      (let Dir (pwd)
+         (recur (Dir)
+            (for F (dir Dir)
+               (let (Path (pack Dir "/" F)
+                  C (chop Path) Task (pack (tail (- (length Start)) C)) )
+                     (cond
+                        ((=T (car (info Path)))
+                           (recurse Path) )
+                        ((match '`(chop "@_test.v") (chop F))
+                           (if (call '/root/v-testme/v 'test Path)
+                              (ok Task)
+                              (fatal Task) ) ) ) ) ) ) ) ) )
 (de main ()
    (protection)
    (setq *RC "~/.pil/s390x-suite")
    (unless (info *RC)
       (rc *RC 'last NIL) )
    # Global state are two vars
-   (let (*Res NIL  *Hash "CONNECTION")
+   (let (*Hash "CONNECTION?"  *Res)
       (catch 'exit
             (and
                (getstate)        # + connection check
                (found?)          # throw 'exit, total silent stop
                (recompile)
+               (ok "---------")
+               # never fallthru
+               # always finish and collects all tests
+               (suite)
             )
-            (when (== "-OK" (fatal?))
-                (rc *RC 'last *Hash) )
       )
-      (println *Res)
+      (rc *RC 'last *Hash)
       (call 'rm '-rf '/home/root/v-testme)
 
    )
