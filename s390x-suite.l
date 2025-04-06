@@ -1,4 +1,4 @@
-#/usr/bin/env pil
+#!/usr/bin/env pil
 (de protection ()
    (let C 0
       (in '(pgrep -f s390x-suite.l)
