@@ -57,7 +57,7 @@
                               (fatal Task) ) ) ) ) ) ) ) ) )
 (de writelog ()
    (let
-      (Base (pack "/root/" (last (date (date))))
+      (Base (pack "/root/" (last (date (date))) "/")
          *Report (pack Base (fatal?) ".txt")
          Fmt (55 10) )
       (out *Report
