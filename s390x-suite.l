@@ -58,6 +58,8 @@
                 (rc *RC 'last *Hash) )
       )
       (println *Res)
+      (call 'rm '-rf '/home/root/v-testme)
+
    )
    (bye)
 )
