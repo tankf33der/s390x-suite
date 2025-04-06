@@ -41,7 +41,7 @@
       (ok "recompile")
       (fatal "recompile") ) )
 (de suite ()
-   (let Start "/home/mpech/v/vlib/builtin/"
+   (let Start "/home/mpech/v-testme/vlib/builtin/"
       (cd Start)
       (let Dir (pwd)
          (recur (Dir)
@@ -55,13 +55,24 @@
                            (if (call '/root/v-testme/v 'test Path)
                               (ok Task)
                               (fatal Task) ) ) ) ) ) ) ) ) )
+(de writelog ()
+   (let
+      (Base (pack "/root/" (last (date (date))))
+         *Report (pack Base (fatal?) ".txt")
+         Fmt (55 10) )
+      (out *Report
+         (for L (reverse *Res)
+            (tab
+               Fmt
+               (cdr L)
+               (if (=0 (car L)) 'OK 'FATAL) ) ) ) ) )
 (de main ()
    (protection)
    (setq *RC "~/.pil/s390x-suite")
    (unless (info *RC)
       (rc *RC 'last NIL) )
-   # Global state are two vars
-   (let (*Hash "CONNECTION?"  *Res)
+   # Global state are three vars
+   (let (*Hash "CONNECTION?"  *Res NIL  *Report)
       (catch 'exit
             (and
                (getstate)        # + connection check
@@ -74,6 +85,7 @@
             )
       )
       (rc *RC 'last *Hash)
+      (writelog)
       (call 'rm '-rf '/home/root/v-testme)
 
    )
