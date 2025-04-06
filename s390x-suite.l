@@ -59,7 +59,7 @@
    (let
       (Base (pack "/root/" (last (date (date))))
          *Report (pack Base (fatal?) ".txt")
-         Fmt (65 10) )
+         Fmt (75 10) )
       (out *Report
          (for L (reverse *Res)
             (tab
