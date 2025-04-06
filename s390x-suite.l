@@ -41,7 +41,7 @@
       (ok "recompile")
       (fatal "recompile") ) )
 (de suite ()
-   (let Start "/home/mpech/v-testme/vlib/builtin/"
+   (let Start "/root/v-testme/vlib/builtin/"
       (cd Start)
       (let Dir (pwd)
          (recur (Dir)
