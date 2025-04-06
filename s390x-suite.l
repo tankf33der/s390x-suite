@@ -79,15 +79,15 @@
                (found?)          # throw 'exit, total silent stop
                (recompile)
                (ok "---------")
-               # never fallthru
-               # always finish and collects all tests
+               # suite never fallthru
+               # always finish and collects all tests for report(s)
                (suite)
             )
       )
       (rc *RC 'last *Hash)
       (writelog)
+      (mail "localhost" 25 "mpech@envs.net" (quote "tankf33der@disroot.org") (pack "pulsar s390x: " *Hash (fatal?)))
       (call 'rm '-rf '/home/root/v-testme)
-
    )
    (bye)
 )
