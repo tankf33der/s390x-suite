@@ -36,8 +36,7 @@
    (let (*Res NIL  *Hash "CONNECTION")
       (catch 'exit
             (and
-               (getstate)     # + connection check
-               (println *Res)
+               (getstate)        # + connection check
             )
             (when (== "-OK" (fatal?))
                 (rc *RC 'last *Hash) )
