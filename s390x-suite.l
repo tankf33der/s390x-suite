@@ -86,7 +86,7 @@
       )
       (rc *RC 'last *Hash)
       (writelog)
-      (mail "localhost" 25 "mpech@envs.net" (quote "tankf33der@disroot.org") (pack "pulsar s390x: " *Hash (fatal?)))
+      (mail "localhost" 25 "mpech@envs.net" (quote "tankf33der@disroot.org") (pack "pulsar s390x: " (pack (head 7 (chop *Hash))) (fatal?)))
       (call 'rm '-rf '/home/root/v-testme)
    )
    (bye)
