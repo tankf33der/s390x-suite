@@ -40,23 +40,18 @@
          (call './v '-version '-v) )
       (ok "recompile")
       (fatal "recompile") ) )
-(de suite (Here)
-   (let Start Here
-      (cd Start)
-      (let Dir (pwd)
-         (recur (Dir)
-            (for F (dir Dir)
-               (let
-                  (Path (pack Dir "/" F)
-                     C (chop Path)
-                     Task (pack (tail (- (length Start)) C)) )
-                  (cond
-                     ((=T (car (info Path)))
-                        (recurse Path) )
-                     ((match '`(chop "@_test.v") (chop F))
-                        (if (call '/root/v-testme/v 'test Path)
-                           (ok Task)
-                           (fatal Task) ) ) ) ) ) ) ) ) )
+(de suite (Start)
+   (let Dir Start
+      (recur (Dir)
+         (for F (dir Dir)
+            (let Path (pack Dir "/" F)
+               (cond
+                  ((=T (car (info Path)))
+                     (recurse Path) )
+                  ((match '`(chop "@_test.v") (chop F))
+                     (if (call '/root/v-testme/v 'test Path)
+                        (ok Task)
+                        (fatal Task) ) ) ) ) ) ) ) )
 (de writelog ()
    (let
       (Base (pack "/root/" (last (date (date))))
