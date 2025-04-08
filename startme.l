@@ -95,7 +95,8 @@
          "mpech@envs.net"
          (quote "tankf33der@disroot.org")
          (pack "pulsar s390x: " (pack (head 7 (chop *Hash))) (fatal?))
-          )
+         (list (writelog))
+      )
       (call 'rm '-rf '/root/v-testme)
    )
    (bye)
