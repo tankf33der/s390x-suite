@@ -89,7 +89,6 @@
             )
       )
       (rc *RC 'last *Hash)
-      # (setq Report (writelog))
       (mail
          "localhost"
          25
