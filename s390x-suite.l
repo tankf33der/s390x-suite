@@ -43,7 +43,7 @@
 (de _task (Path Base)
    (cond
       ((= (car Path) (car Base))
-         (mike (cdr Path) (cdr Base)) )
+         (_task (cdr Path) (cdr Base)) )
       (T (pack (cdr Path))) ) )
 (de suite (Start)
    (let Dir Start
