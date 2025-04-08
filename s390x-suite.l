@@ -89,15 +89,14 @@
             )
       )
       (rc *RC 'last *Hash)
-      #(writelog)
+      # (setq Report (writelog))
       (mail
          "localhost"
          25
          "mpech@envs.net"
          (quote "tankf33der@disroot.org")
          (pack "pulsar s390x: " (pack (head 7 (chop *Hash))) (fatal?))
-         (quote
-            (writelog) ) )
+         (list (writelog)) ) )
       (call 'rm '-rf '/root/v-testme)
    )
    (bye)
