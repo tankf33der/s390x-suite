@@ -61,21 +61,22 @@
 (de writelog ()
    (let
       (Base (pack "/root/" (last (date (date))))
-         *Report (pack Base (fatal?) ".txt")
+         Report (pack Base (fatal?) ".txt")
          Fmt (75 10) )
-      (out *Report
+      (out Report
          (for L (reverse *Res)
             (tab
                Fmt
                (cdr L)
-               (if (=0 (car L)) 'OK 'FATAL) ) ) ) ) )
+               (if (=0 (car L)) 'OK 'FATAL) ) ) )
+      Report ) )
 (de main ()
    (protection)
    (setq *RC "~/.pil/s390x-suite")
    (unless (info *RC)
       (rc *RC 'last NIL) )
-   # Global state are three vars
-   (let (*Hash "CONNECTION?"  *Res NIL  *Report)
+   # Global state are two vars
+   (let (*Hash "CONNECTION?"  *Res NIL)
       (catch 'exit
             (and
                (getstate)        # + connection check
@@ -88,13 +89,15 @@
             )
       )
       (rc *RC 'last *Hash)
-      (writelog)
+      #(writelog)
       (mail
          "localhost"
          25
          "mpech@envs.net"
          (quote "tankf33der@disroot.org")
-         (pack "pulsar s390x: " (pack (head 7 (chop *Hash))) (fatal?)) )
+         (pack "pulsar s390x: " (pack (head 7 (chop *Hash))) (fatal?))
+         (quote
+            (writelog) ) )
       (call 'rm '-rf '/root/v-testme)
    )
    (bye)
