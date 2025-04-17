@@ -91,8 +91,6 @@
             "mpech@envs.net"
             "tankf33der@disroot.org"
             (pack "pulsar s390x: " (pack (head 7 (chop *Hash))) (fatal?))
-            NIL
-            (in (writelog) (while (prinl (line @))))
          )
 
       ) # throw
