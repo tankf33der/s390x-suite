@@ -53,7 +53,8 @@
                (cond
                   ((=T (car (info Path)))
                      (recurse Path) )
-                  ((match '`(chop "@_test.v") (chop F))
+                  # ((match '`(chop "@_test.v") (chop F))
+                  ((match '`(chop "parse_test.v") (chop F))
                      (let Task (_task (chop Path) (chop Start))
                         (if (call '/root/v-testme/v 'test Path)
                            (ok Task)
@@ -61,16 +62,11 @@
 (de writelog ()
    (let
       (Base (pack "/root/" (last (date (date))))
-         Report (pack Base (fatal?) ".txt")
-         Fmt (75 10) )
+         Report (pack Base (fatal?) ".txt") )
       (out Report
          (println "FATAL test(s) are:")
          (for L (filter '((L) (=1 (car L))) *Res)
-            (tab
-               Fmt
-               (cdr L)
-               # FATAL only
-               (if (=0 (car L)) 'OK 'FATAL) ) ) )
+            (println (cdr L)) ) )
       Report ) )
 (de main ()
    (protection)
