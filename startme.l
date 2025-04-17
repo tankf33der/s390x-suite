@@ -85,7 +85,7 @@
                (ok "------------------------------------------------------------")
                # suite never fallthru
                # always finish and collects all tests for report(s)
-               (suite "/root/v-testme/vlib/builtin/")
+               (suite "/root/v-testme/vlib/time/")
             )
       )
       (rc *RC 'last *Hash)
