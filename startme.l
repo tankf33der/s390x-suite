@@ -64,6 +64,7 @@
          Report (pack Base (fatal?) ".txt")
          Fmt (75 10) )
       (out Report
+         (println "FATAL test(s) are:")
          (for L (filter '((L) (=1 (car L))) *Res)
             (tab
                Fmt
