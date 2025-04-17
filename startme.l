@@ -64,10 +64,11 @@
          Report (pack Base (fatal?) ".txt")
          Fmt (75 10) )
       (out Report
-         (for L (reverse *Res)
+         (for L (filter '((L) (=1 (car L))) *Res)
             (tab
                Fmt
                (cdr L)
+               # FATAL only
                (if (=0 (car L)) 'OK 'FATAL) ) ) )
       Report ) )
 (de main ()
@@ -82,7 +83,6 @@
                (getstate)        # + connection check
                (found?)          # throw 'exit, total silent stop
                (recompile)
-               (ok "------------------------------------------------------------")
                # suite never fallthru
                # always finish and collects all tests for report(s)
                (suite "/root/v-testme/vlib/time/")
