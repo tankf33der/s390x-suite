@@ -93,10 +93,12 @@
             "localhost"
             25
             "mpech@envs.net"
-            (quote "tankf33der@disroot.org")
+            "tankf33der@disroot.org"
             (pack "pulsar s390x: " (pack (head 7 (chop *Hash))) (fatal?))
-            (list (writelog))
+            NIL
+            (in (writelog) (while (prinl (line @))))
          )
+
       ) # throw
          (call 'rm '-rf '/root/v-testme)
    )
