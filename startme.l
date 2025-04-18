@@ -64,9 +64,9 @@
       (Base (pack "/root/" (last (date (date))))
          Report (pack Base (fatal?) ".txt") )
       (out Report
-         (println "FATAL test(s) are:")
+         (prinl "FATAL test(s) are:")
          (for L (filter '((L) (=1 (car L))) *Res)
-            (println (cdr L)) ) )
+            (prinl (cdr L)) ) )
       Report ) )
 (de main ()
    (protection)
