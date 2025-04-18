@@ -102,7 +102,7 @@
    (bye)
 )
 
-(de mail ()
+(de mailme ()
          (mail
             "localhost"
             25
