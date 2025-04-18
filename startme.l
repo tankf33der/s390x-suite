@@ -63,7 +63,6 @@
       (Base (pack "/root/" (last (date (date))))
          Report (pack Base (fatal?) ".txt") )
       (out Report
-         (prinl "FATAL test(s) are:")
          (for L (filter '((L) (=1 (car L))) *Res)
             (prinl (cdr L)) ) )
       Report ) )
@@ -81,18 +80,20 @@
             (recompile)
             # suite never fallthru
             # always finish and collects all tests for report(s)
-            (suite "/root/v-testme/vlib/time/")
+            (suite "/root/v-testme/vlib/v/tests/")
          )
          (rc *RC 'last *Hash)
-         (mail
-            "localhost"
-            25
-            "mpech@envs.net"
-            "tankf33der@disroot.org"
-            (pack "pulsar s390x: " (pack (head 7 (chop *Hash))) (fatal?))
-            NIL
-            (in (writelog) (echo))
-         )
+	 (let Report (writelog)
+	    (mail
+               "localhost"
+               25
+               "mpech@envs.net"
+               "tankf33der@disroot.org"
+               (pack "pulsar s390x: " (pack (head 7 (chop *Hash))) (fatal?))
+               NIL
+               (in Report (echo))
+            )
+	 )
       ) # throw
          (call 'rm '-rf '/root/v-testme)
    )
