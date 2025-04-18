@@ -95,25 +95,10 @@
             NIL
             (in (writelog) (echo))
          )
-
       ) # throw
          (call 'rm '-rf '/root/v-testme)
    )
    (bye)
 )
-
-(de mailme ()
-         (mail
-            "localhost"
-            25
-            "mpech@envs.net"
-            "tankf33der@disroot.org"
-            "pulsar s390x: "
-            NIL
-            (in (writelog) (echo))
-         )
-      (bye)
-)
-
 
 
