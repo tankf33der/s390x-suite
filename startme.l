@@ -54,11 +54,12 @@
                   ((=T (car (info Path)))
                      (recurse Path) )
                      (recurse Path) )
+                  # ((match '`(chop "@_test.v") (chop F))
                   ((match '`(chop "parse_test.v") (chop F))
                      (let Task (_task (chop Path) (chop Start))
                         (if (call '/root/v-testme/v 'test Path)
                            (ok Task)
-                           (fatal Task) ) ) ) ) ) ) ) ) )
+                           (fatal Task) ) ) ) ) ) ) ) )
 (de writelog ()
    (let
       (Base (pack "/root/" (last (date (date))))
