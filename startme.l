@@ -110,7 +110,7 @@
             "tankf33der@disroot.org"
             "pulsar s390x: "
             NIL
-            (in "/root/a" (echo))
+            (in (writelog) (echo))
          )
       (bye)
 )
