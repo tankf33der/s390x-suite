@@ -59,7 +59,7 @@
                      (let Task (_task (chop Path) (chop Start))
                         (if (call '/root/v-testme/v 'test Path)
                            (ok Task)
-                           (fatal Task) ) ) ) ) ) ) ) )
+                           (fatal Task]
 (de writelog ()
    (let
       (Base (pack "/root/" (last (date (date))))
