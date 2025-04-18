@@ -53,6 +53,7 @@
                (cond
                   ((=T (car (info Path)))
                      (recurse Path) )
+                     (recurse Path) )
                   # ((match '`(chop "@_test.v") (chop F))
                   ((match '`(chop "parse_test.v") (chop F))
                      (let Task (_task (chop Path) (chop Start))
@@ -100,3 +101,18 @@
    )
    (bye)
 )
+
+(de mail ()
+         (mail
+            "localhost"
+            25
+            "mpech@envs.net"
+            "tankf33der@disroot.org"
+            "pulsar s390x: "
+            NIL
+            (in "/root/a" (echo))
+         )
+)
+
+
+
