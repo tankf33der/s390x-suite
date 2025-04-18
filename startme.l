@@ -112,6 +112,7 @@
             NIL
             (in "/root/a" (echo))
          )
+      (bye)
 )
 
 
