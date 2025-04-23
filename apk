@@ -1,1 +1,1 @@
-apk add alpine-sdk gc gc-dev mesa-dev sqlite-dev mysql-dev postgresql17-dev diffutils libxi-dev
+apk add alpine-sdk git gcc clang gc gc-dev mesa-dev sqlite-dev mysql-dev postgresql17-dev diffutils libxi-dev openssl-dev 
